@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CYBORG-X — Where Human Potential Meets Machine Intelligence">
+  <title>CYBORG-X | The Future is Human + Machine</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&family=Exo+2:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-outer" id="cursorOuter"></div>
+  <div class="cursor-inner" id="cursorInner"></div>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <canvas id="matrixCanvas"></canvas>
+    <div class="loader-content">
+      <div class="loader-logo">CYBORG<span>-X</span></div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-status" id="loaderStatus">INITIALIZING NEURAL NETWORKS...</div>
+    </div>
+  </div>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ============================
+       NAVIGATION
+  ============================= -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">CYBORG<span>-X</span></a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home"        class="nav-link active">Home</a></li>
+        <li><a href="#features"    class="nav-link">Features</a></li>
+        <li><a href="#technology"  class="nav-link">Technology</a></li>
+        <li><a href="#about"       class="nav-link">About</a></li>
+        <li><a href="#contact"     class="nav-link">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================
+       HERO SECTION
+  ============================= -->
+  <section class="hero" id="home">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-container">
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-pulse"></span>
+          NEXT-GEN AI TECHNOLOGY
+        </div>
+
+        <h1 class="hero-title">
+          The Future is<br>
+          <span class="gradient-text" id="heroGradientText">Human + Machine</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          <span id="typingTarget"></span><span class="typing-cursor">|</span>
+        </p>
+
+        <div class="hero-btns">
+          <button class="btn btn-primary ripple" onclick="smoothScrollTo('technology')">
+            <i class="fas fa-rocket"></i>
+            <span>Explore Technology</span>
+          </button>
+          <button class="btn btn-ghost ripple" onclick="smoothScrollTo('contact')">
+            <span>Join The Revolution</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <div class="hero-mini-stats">
+          <div class="mini-stat">
+            <span class="mstat-val">1M+</span>
+            <span class="mstat-label">Users</span>
+          </div>
+          <div class="mini-stat-divider"></div>
+          <div class="mini-stat">
+            <span class="mstat-val">99.9%</span>
+            <span class="mstat-label">Accuracy</span>
+          </div>
+          <div class="mini-stat-divider"></div>
+          <div class="mini-stat">
+            <span class="mstat-val">500+</span>
+            <span class="mstat-label">Robots</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="sphere-wrap">
+          <canvas id="sphereCanvas"></canvas>
+          <div class="holo-rings">
+            <div class="holo-ring r1"></div>
+            <div class="holo-ring r2"></div>
+            <div class="holo-ring r3"></div>
+          </div>
+        </div>
+        <!-- Floating HUD cards -->
+        <div class="hud-card hud-c1 float-anim-1">
+          <i class="fas fa-brain"></i><span>Neural AI</span>
+          <div class="hud-bar"><div style="width:87%"></div></div>
+        </div>
+        <div class="hud-card hud-c2 float-anim-2">
+          <i class="fas fa-microchip"></i><span>Quantum Core</span>
+          <div class="hud-bar"><div style="width:96%"></div></div>
+        </div>
+        <div class="hud-card hud-c3 float-anim-3">
+          <i class="fas fa-robot"></i><span>Robotics</span>
+          <div class="hud-bar"><div style="width:91%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <div class="scroll-line-wrap"><div class="scroll-line"></div></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+  <!-- ============================
+       FEATURES SECTION
+  ============================= -->
+  <section class="features" id="features">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <div class="section-tag">CAPABILITIES</div>
+        <h2 class="section-title">Advanced <span class="gradient-text">Features</span></h2>
+        <p class="section-sub">Pushing the boundaries of what's possible with cutting-edge AI and robotics</p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feat-card reveal-card">
+          <div class="feat-icon-ring">
+            <div class="feat-icon"><i class="fas fa-brain"></i></div>
+          </div>
+          <h3>AI Intelligence</h3>
+          <p>Self-evolving neural architectures that learn, adapt, and surpass human cognitive limitations through real-time data processing at petaflop scale.</p>
+          <div class="feat-line"></div>
+        </div>
+
+        <div class="feat-card reveal-card">
+          <div class="feat-icon-ring">
+            <div class="feat-icon"><i class="fas fa-network-wired"></i></div>
+          </div>
+          <h3>Neural Integration</h3>
+          <p>Seamless brain-computer interface with direct neural pathway mapping, enabling intuitive human-machine symbiosis without physical peripherals.</p>
+          <div class="feat-line"></div>
+        </div>
+
+        <div class="feat-card reveal-card">
+          <div class="feat-icon-ring">
+            <div class="feat-icon"><i class="fas fa-shield-halved"></i></div>
+          </div>
+          <h3>Quantum Security</h3>
+          <p>256-qubit encrypted data fortress with quantum key distribution, making brute-force breaches computationally impossible for eternity.</p>
+          <div class="feat-line"></div>
+        </div>
+
+        <div class="feat-card reveal-card">
+          <div class="feat-icon-ring">
+            <div class="feat-icon"><i class="fas fa-robot"></i></div>
+          </div>
+          <h3>Robotic Enhancement</h3>
+          <p>Precision exoskeletal systems with haptic feedback and 12-axis degrees of freedom, enabling superhuman strength, speed, and dexterity.</p>
+          <div class="feat-line"></div>
+        </div>
+
+        <div class="feat-card reveal-card">
+          <div class="feat-icon-ring">
+            <div class="feat-icon"><i class="fas fa-chart-line"></i></div>
+          </div>
+          <h3>Smart Analytics</h3>
+          <p>Predictive intelligence engines processing petabytes of behavioral and environmental data to deliver hyper-personalized, actionable insights.</p>
+          <div class="feat-line"></div>
+        </div>
+
+        <div class="feat-card reveal-card">
+          <div class="feat-icon-ring">
+            <div class="feat-icon"><i class="fas fa-gears"></i></div>
+          </div>
+          <h3>Autonomous Systems</h3>
+          <p>Self-governing AI agents that operate, optimize, and evolve completely independently across complex, unpredictable dynamic environments.</p>
+          <div class="feat-line"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       TECHNOLOGY SECTION
+  ============================= -->
+  <section class="technology" id="technology">
+    <div class="section-wrap">
+      <div class="tech-grid">
+
+        <div class="tech-left reveal">
+          <div class="section-tag">CORE SYSTEMS</div>
+          <h2 class="section-title">Cutting-Edge <span class="gradient-text">Technology</span></h2>
+          <p class="section-sub">Our proprietary tech stack represents decades of research compressed into deployable systems for the human-machine frontier.</p>
+
+          <div class="tech-bars">
+
+            <div class="tbar-item reveal-bar" data-width="94">
+              <div class="tbar-meta">
+                <span><i class="fas fa-brain"></i> AI Processing</span>
+                <span class="tbar-pct">94%</span>
+              </div>
+              <div class="tbar-track"><div class="tbar-fill" style="--tw:94%"></div></div>
+            </div>
+
+            <div class="tbar-item reveal-bar" data-width="87">
+              <div class="tbar-meta">
+                <span><i class="fas fa-network-wired"></i> Neural Networks</span>
+                <span class="tbar-pct">87%</span>
+              </div>
+              <div class="tbar-track"><div class="tbar-fill" style="--tw:87%"></div></div>
+            </div>
+
+            <div class="tbar-item reveal-bar" data-width="91">
+              <div class="tbar-meta">
+                <span><i class="fas fa-robot"></i> Robotics</span>
+                <span class="tbar-pct">91%</span>
+              </div>
+              <div class="tbar-track"><div class="tbar-fill" style="--tw:91%"></div></div>
+            </div>
+
+            <div class="tbar-item reveal-bar" data-width="78">
+              <div class="tbar-meta">
+                <span><i class="fas fa-microchip"></i> Machine Learning</span>
+                <span class="tbar-pct">78%</span>
+              </div>
+              <div class="tbar-track"><div class="tbar-fill" style="--tw:78%"></div></div>
+            </div>
+
+            <div class="tbar-item reveal-bar" data-width="96">
+              <div class="tbar-meta">
+                <span><i class="fas fa-atom"></i> Quantum Computing</span>
+                <span class="tbar-pct">96%</span>
+              </div>
+              <div class="tbar-track"><div class="tbar-fill" style="--tw:96%"></div></div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="tech-right reveal">
+          <div class="tech-panel">
+            <div class="panel-topbar">
+              <div class="panel-dots">
+                <span class="pd pd-r"></span>
+                <span class="pd pd-y"></span>
+                <span class="pd pd-g"></span>
+              </div>
+              <span class="panel-title-txt">NEURAL_CORE_v9.7.2</span>
+              <span class="panel-status">● LIVE</span>
+            </div>
+            <div class="panel-body">
+              <div class="code-row"><span class="ck">system</span><span class="co">  →  </span><span class="cv cv-green">ACTIVE</span></div>
+              <div class="code-row"><span class="ck">ai_model</span><span class="co">  →  </span><span class="cv">GPT-X Neural v3</span></div>
+              <div class="code-row"><span class="ck">qubits</span><span class="co">  →  </span><span class="cv cv-cyan">256 engaged</span></div>
+              <div class="code-row"><span class="ck">sync_rate</span><span class="co">  →  </span><span class="cv cv-green">99.97%</span></div>
+              <div class="code-row"><span class="ck">load</span><span class="co">  →  </span><span class="cv">7.3 petaflops</span></div>
+              <div class="code-row"><span class="ck">uptime</span><span class="co">  →  </span><span class="cv cv-cyan">2847h 33m</span></div>
+              <div class="code-row"><span class="ck">threats_blocked</span><span class="co">  →  </span><span class="cv cv-green">47</span></div>
+              <div class="code-row blink-row"><span class="blink-cursor">█</span></div>
+            </div>
+            <div class="panel-gauges">
+              <div class="gauge-item">
+                <svg viewBox="0 0 36 36" class="gauge-svg">
+                  <path class="gauge-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  <path class="gauge-fill gf-cyan" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="94,100" transform="rotate(-90 18 18)"/>
+                </svg>
+                <span class="gauge-val">94%</span>
+                <small>CPU</small>
+              </div>
+              <div class="gauge-item">
+                <svg viewBox="0 0 36 36" class="gauge-svg">
+                  <path class="gauge-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  <path class="gauge-fill gf-purple" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="78,100" transform="rotate(-90 18 18)"/>
+                </svg>
+                <span class="gauge-val">78%</span>
+                <small>MEM</small>
+              </div>
+              <div class="gauge-item">
+                <svg viewBox="0 0 36 36" class="gauge-svg">
+                  <path class="gauge-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  <path class="gauge-fill gf-orange" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="96,100" transform="rotate(-90 18 18)"/>
+                </svg>
+                <span class="gauge-val">96%</span>
+                <small>NET</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       STATS SECTION
+  ============================= -->
+  <section class="about" id="about">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <div class="section-tag">GLOBAL IMPACT</div>
+        <h2 class="section-title">Numbers That <span class="gradient-text">Define</span> Us</h2>
+      </div>
+      <div class="stats-grid">
+
+        <div class="stat-card reveal-card">
+          <div class="stat-icon-wrap"><i class="fas fa-users"></i></div>
+          <div class="stat-num-wrap">
+            <span class="stat-num" data-target="1000000">0</span>
+            <span class="stat-suf">+</span>
+          </div>
+          <div class="stat-label-txt">Active Users</div>
+          <p>Globally connected humans enhanced by CYBORG-X technology</p>
+        </div>
+
+        <div class="stat-card reveal-card">
+          <div class="stat-icon-wrap"><i class="fas fa-bullseye"></i></div>
+          <div class="stat-num-wrap">
+            <span class="stat-num" data-target="99">0</span>
+            <span class="stat-suf">.9%</span>
+          </div>
+          <div class="stat-label-txt">Accuracy Rate</div>
+          <p>Neural processing precision unmatched across the entire industry</p>
+        </div>
+
+        <div class="stat-card reveal-card">
+          <div class="stat-icon-wrap"><i class="fas fa-robot"></i></div>
+          <div class="stat-num-wrap">
+            <span class="stat-num" data-target="500">0</span>
+            <span class="stat-suf">+</span>
+          </div>
+          <div class="stat-label-txt">Robots Connected</div>
+          <p>Active robotic units operating in real-world environments globally</p>
+        </div>
+
+        <div class="stat-card reveal-card">
+          <div class="stat-icon-wrap"><i class="fas fa-globe"></i></div>
+          <div class="stat-num-wrap">
+            <span class="stat-num" data-target="150">0</span>
+            <span class="stat-suf">+</span>
+          </div>
+          <div class="stat-label-txt">Countries</div>
+          <p>Sovereign nations where CYBORG-X technology is actively deployed</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       TESTIMONIALS
+  ============================= -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <div class="section-tag">TESTIMONIALS</div>
+        <h2 class="section-title">What <span class="gradient-text">Pioneers</span> Say</h2>
+        <p class="section-sub">The first generation of human-machine hybrids share their experience with CYBORG-X</p>
+      </div>
+      <div class="testi-grid">
+
+        <div class="testi-card reveal-card">
+          <div class="testi-quote"><i class="fas fa-quote-left"></i></div>
+          <p class="testi-text">"CYBORG-X's neural interface completely transformed how I interact with digital systems. My cognitive throughput increased 400% in six months. It's not an upgrade — it's an evolution."</p>
+          <div class="testi-author">
+            <div class="tauthor-avatar">
+              <div class="avatar-ring"></div>
+              <span>AN</span>
+            </div>
+            <div class="tauthor-info">
+              <strong>Dr. Alexa Novak</strong>
+              <span>Chief Neural Engineer, NeuroCorp</span>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card testi-featured reveal-card">
+          <div class="testi-quote"><i class="fas fa-quote-left"></i></div>
+          <p class="testi-text">"The quantum security alone justifies everything. Our entire defense grid runs on CYBORG-X. Autonomous systems prevented 47 critical breaches in 90 days — unprecedented capability."</p>
+          <div class="testi-author">
+            <div class="tauthor-avatar">
+              <div class="avatar-ring"></div>
+              <span>MR</span>
+            </div>
+            <div class="tauthor-info">
+              <strong>Marcus Reed</strong>
+              <span>Director of AI Ops, DefTech Global</span>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal-card">
+          <div class="testi-quote"><i class="fas fa-quote-left"></i></div>
+          <p class="testi-text">"The robotic enhancement suite gave me capabilities beyond imagination — real-time data overlay, enhanced reflexes, 360° awareness. I am not just human anymore. I am something greater."</p>
+          <div class="testi-author">
+            <div class="tauthor-avatar">
+              <div class="avatar-ring"></div>
+              <span>ZK</span>
+            </div>
+            <div class="tauthor-info">
+              <strong>Zara Khan</strong>
+              <span>Cybernetics Researcher, FutureX Labs</span>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       CONTACT SECTION
+  ============================= -->
+  <section class="contact" id="contact">
+    <div class="section-wrap">
+      <div class="section-header reveal">
+        <div class="section-tag">CONNECT</div>
+        <h2 class="section-title">Join The <span class="gradient-text">Network</span></h2>
+        <p class="section-sub">Ready to transcend human limitations? Initialize your connection to the CYBORG-X network.</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-info reveal">
+          <div class="cinfo-item">
+            <div class="cinfo-icon"><i class="fas fa-location-dot"></i></div>
+            <div>
+              <strong>Headquarters</strong>
+              <span>Neo Tokyo, Sector 7, Cybercity 00X</span>
+            </div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <strong>Neural Mail</strong>
+              <span>contact@cyborg-x.net</span>
+            </div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-icon"><i class="fas fa-signal"></i></div>
+            <div>
+              <strong>Frequency</strong>
+              <span>+1-800-CYBORG-X</span>
+            </div>
+          </div>
+          <div class="cinfo-status">
+            <span class="status-pulse"></span>
+            All systems nominal. Ready to receive transmissions.
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal">
+          <div class="form-glass">
+            <form id="contactForm" novalidate>
+
+              <div class="form-group">
+                <label for="fname">IDENTIFIER</label>
+                <input type="text" id="fname" name="fname" placeholder="Your designation..." autocomplete="off">
+                <span class="form-err" id="fnameErr"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="femail">COMM LINK</label>
+                <input type="email" id="femail" name="femail" placeholder="neural@network.io" autocomplete="off">
+                <span class="form-err" id="femailErr"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="fmessage">TRANSMISSION</label>
+                <textarea id="fmessage" name="fmessage" rows="4" placeholder="Encode your message..."></textarea>
+                <span class="form-err" id="fmessageErr"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full ripple" id="submitBtn">
+                <i class="fas fa-paper-plane"></i>
+                <span>TRANSMIT MESSAGE</span>
+              </button>
+
+              <div class="form-success" id="formSuccess">
+                <i class="fas fa-check-circle"></i>
+                Transmission received. We'll respond within 24 cycles.
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOOTER
+  ============================= -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">CYBORG<span>-X</span></div>
+        <p>Merging human potential with machine precision. The next evolution starts now.</p>
+        <div class="social-row">
+          <a href="#" class="soc-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="soc-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="soc-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" class="soc-link" aria-label="Discord"><i class="fab fa-discord"></i></a>
+          <a href="#" class="soc-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>TECHNOLOGY</h4>
+        <ul>
+          <li><a href="#">AI Systems</a></li>
+          <li><a href="#">Neural Interface</a></li>
+          <li><a href="#">Quantum Core</a></li>
+          <li><a href="#">Robotics Suite</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Research Lab</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press Kit</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Neural Support</a></li>
+          <li><a href="#">Privacy Protocol</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2087 CYBORG-X Corporation. All rights reserved across all timelines.</p>
+      <div class="footer-sys">
+        <span class="status-pulse"></span>
+        SYSTEMS ONLINE
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
